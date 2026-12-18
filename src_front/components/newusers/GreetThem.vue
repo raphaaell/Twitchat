@@ -95,7 +95,9 @@ class NewUsers extends Vue {
 	private addMessageHandler!:(e:GlobalEvent)=> void;
 
 	public get messagesFiltered():(TwitchatDataTypes.GreetableMessage | TwitchatDataTypes.MessageCustomData)[] {
-		return this.messages.concat().splice(0,this.maxItems);
+		//Shared moderation in "hide" mode: hidden people aren't listed (other modes: shown masked)
+		const hideShared = this.$store.sharedModeration?.mode == "hide";
+		return this.messages.filter(m => !hideShared || m.sharedModHidden !== true).splice(0,this.maxItems);
 	}
 
 	public get styles():{[key:string]:string} {

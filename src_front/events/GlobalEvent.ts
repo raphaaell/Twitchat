@@ -12,6 +12,7 @@ export default class GlobalEvent extends Event {
 	public static PIN_MESSAGE = "PIN_MESSAGE";
 	public static UNPIN_MESSAGE = "UNPIN_MESSAGE";
 	public static RELOAD_MESSAGES = "RELOAD_MESSAGES";
+	public static SHARED_MODERATION_UPDATE = "SHARED_MODERATION_UPDATE";
 	
 	constructor(eventType:string, public data?:any) {
 		super(eventType);

@@ -1,0 +1,38 @@
+{
+	"shared_moderation": {
+		"title":"Modération partagée",
+		"subtitle":"masquage visuel",
+		"header":"Votre équipe de modération peut masquer pour vous des messages et des personnes de votre tchat Twitch et TikTok.",
+		"visual_only":"C'est uniquement visuel : rien n'est supprimé sur Twitch ni sur TikTok, le public voit toujours ces messages. Seul votre Twitchat ne les affiche plus.",
+		"code":"Code de connexion",
+		"code_help":"Collez le code que votre équipe de modération vous a donné (il commence par rmod1.).",
+		"connected":"Connecté",
+		"connected_to":"Connecté à « {LABEL} »",
+		"reconnecting":"Connexion perdue, nouvelle tentative bientôt. Les messages déjà masqués le restent.",
+		"hidden_users":"Personnes masquées : {COUNT}",
+		"deleted_messages":"Messages supprimés (48 dernières heures) : {COUNT}",
+		"settings":"Réglages",
+		"param_mode":"Affichage des messages masqués",
+		"mode_hide":"Ne rien afficher",
+		"mode_placeholder":"Une ligne « Message masqué par la modération »",
+		"mode_blur":"Message flouté, affiché au clic",
+		"param_apply_twitch":"Appliquer au tchat Twitch",
+		"param_apply_tiktok":"Appliquer au tchat TikTok",
+		"param_apply_alerts":"Masquer aussi les alertes des personnes masquées (follows, cadeaux, likes, partages, abonnements...)",
+		"tts_note":"La synthèse vocale ne lit jamais un message masqué, et les déclencheurs ne réagissent pas à ces messages.",
+		"placeholder":"Message masqué par la modération",
+		"blur_reveal":"Masqué par la modération, cliquer pour afficher",
+		"errors":{
+			"empty":"Collez d'abord le code de connexion.",
+			"prefix":"Ce code n'est pas un code de modération partagée (il doit commencer par rmod1.).",
+			"encoding":"Ce code est abîmé. Copiez-le à nouveau en entier.",
+			"json":"Ce code est abîmé. Copiez-le à nouveau en entier.",
+			"fields":"Ce code est incomplet ou abîmé. Copiez-le à nouveau en entier.",
+			"not_found":"Aucun espace de modération ne correspond à ce code. Il a peut-être été supprimé : demandez un nouveau code.",
+			"permission":"La lecture des listes de modération a été refusée. Demandez à votre équipe de vérifier son espace et ses règles d'accès.",
+			"network":"Impossible de joindre le service de modération : connexion internet coupée, ou code qui ne correspond à aucun projet. Une nouvelle tentative sera faite ; si le problème dure, demandez un nouveau code.",
+			"config":"La configuration contenue dans ce code est refusée par le service. Demandez un nouveau code.",
+			"unknown":"La connexion à la modération partagée a échoué."
+		}
+	}
+}

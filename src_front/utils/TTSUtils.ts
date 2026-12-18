@@ -142,6 +142,17 @@ export default class TTSUtils {
 	 * PUBLIC METHODS *
 	 ******************/
 	/**
+	 * Stops the message being read if the shared moderation just hid it.
+	 * Pending hidden messages are skipped when their turn comes.
+	 */
+	public stopIfHidden():void {
+		const current = this._pendingMessages[0];
+		if(current?.reading === true && current.message?.sharedModHidden === true) {
+			this.stop();
+		}
+	}
+
+	/**
 	 * Stops currently playing speech
 	 */
 	public stop(clearQueue:boolean = false):void {
@@ -171,6 +182,8 @@ export default class TTSUtils {
 	 */
 	public async readNow(message:TwitchatDataTypes.ChatMessageTypes, id?:string, params?:TwitchatDataTypes.TTSVoiceParamsData):Promise<void> {
 		if (!this._enabled) return;
+		//Never read a message hidden by the shared moderation
+		if (message.sharedModHidden === true) return;
 		if(id) this.cleanupPrevIDs(id);
 		if(!id) id = Utils.getUUID();
 
@@ -216,6 +229,8 @@ export default class TTSUtils {
 	 */
 	public async addMessageToQueue(message:TwitchatDataTypes.ChatMessageTypes, id?:string, params?:TwitchatDataTypes.TTSVoiceParamsData):Promise<void> {
 		if (!this._enabled) return;
+		//Never read a message hidden by the shared moderation
+		if (message.sharedModHidden === true) return;
 		if(id) this.cleanupPrevIDs(id);
 		if(!id) id = Utils.getUUID();
 
@@ -802,6 +817,14 @@ export default class TTSUtils {
 			if(TwitchatDataTypes.DeletableMessageTypes.includes(messageEntry.message.type)) {
 				const m = messageEntry.message as TwitchatDataTypes.MessageChatData;//Cast to one of the deletable types for the sake of typing. Couldn't find a cleaner way to achieve that :(
 				if(m.deleted == true) skipMessage = true;
+			}
+			//Hidden by the shared moderation after being queued: never read it, even if forced
+			if(messageEntry.message.sharedModHidden === true) {
+				window.setTimeout(() => {
+					this._pendingMessages.shift();
+					this.readNextMessage();
+				}, 0);
+				return;
 			}
 		}
 		const paramsTTS = StoreProxy.tts.params;

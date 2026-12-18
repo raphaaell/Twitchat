@@ -12,7 +12,12 @@
 				v-tooltip="messageData.channelSource.name" :style="{ color: messageData.channelSource.color }"></span>
 		</template>
 
-		<component v-if="componentRef" class="message" :is="componentRef" :messageData="messageData"
+		<div v-if="sharedModPlaceholder" class="message chatMessage sharedModPlaceholder">
+			<Icon name="hide" class="icon" />
+			<span>{{ $t("shared_moderation.placeholder") }}</span>
+		</div>
+
+		<component v-else-if="componentRef" class="message" :class="{sharedModBlurred:sharedModBlur}" :is="componentRef" :messageData="messageData"
 			@showConversation="$emit('showConversation', $event)" @showUserMessages="$emit('showUserMessages', $event)"
 			@onRead="(m: TwitchatDataTypes.ChatMessageTypes, e: MouseEvent) => $emit('onRead', m, e)"
 			@openFilters="$emit('openFilters', $event)" @onOverMessage="$emit('onOverMessage', $event)"
@@ -22,6 +27,11 @@
 		<div v-else class="message card-item secondary">No compontent found for type: <strong>{{ messageData.type
 				}}</strong>
 		</div>
+
+		<button v-if="sharedModBlur && componentRef" type="button" class="sharedModReveal"
+			@click.stop="sharedModRevealed = true">
+			<span><Icon name="show" />{{ $t("shared_moderation.blur_reveal") }}</span>
+		</button>
 	</div>
 </template>
 
@@ -187,6 +197,29 @@ class MessageItem extends Vue {
 	@Prop({ default: [] })
 	public childrenList!: TwitchatDataTypes.ChatMessageTypes[];
 
+	/**
+	 * Blurred message (shared moderation) revealed by a click
+	 */
+	public sharedModRevealed:boolean = false;
+
+	/**
+	 * Message hidden by the shared moderation, shown as a discreet line.
+	 * Also used in "hide" mode if the message is displayed anyway somewhere
+	 * (conversation, history...) so its content never shows.
+	 */
+	public get sharedModPlaceholder():boolean {
+		return this.messageData.sharedModHidden === true && this.$store.sharedModeration?.mode !== "blur";
+	}
+
+	/**
+	 * Message hidden by the shared moderation, shown blurred until clicked
+	 */
+	public get sharedModBlur():boolean {
+		return this.messageData.sharedModHidden === true
+			&& this.$store.sharedModeration?.mode === "blur"
+			&& !this.sharedModRevealed;
+	}
+
 	public get componentRef(): typeof Vue | null {
 		// Utility type to extract keys where value is literally true
 		type KeysWithTrueValue<T> = keyof {
@@ -319,6 +352,54 @@ export default toNative(MessageItem);
 	.message {
 		width: 100%;
 		position: relative;
+	}
+
+	.sharedModPlaceholder {
+		gap: .5em;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		font-style: italic;
+		opacity: .5;
+		.icon {
+			height: 1em;
+			width: 1em;
+			flex-shrink: 0;
+		}
+	}
+
+	.sharedModBlurred {
+		filter: blur(6px);
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.sharedModReveal {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		background: transparent;
+		color: var(--color-text);
+		font-size: .8em;
+		span {
+			gap: .35em;
+			display: flex;
+			align-items: center;
+			padding: .1em .5em;
+			border-radius: var(--border-radius);
+			background-color: var(--background-color-fader);
+			opacity: .8;
+			.icon {
+				height: 1em;
+				width: 1em;
+			}
+		}
+		&:hover span {
+			opacity: 1;
+		}
 	}
 }
 </style>

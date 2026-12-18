@@ -266,6 +266,7 @@ class MessageList extends Vue {
 		EventBus.instance.addEventListener(GlobalEvent.TRACK_USER, this.reloadListHandler);
 		EventBus.instance.addEventListener(GlobalEvent.UNTRACK_USER, this.reloadListHandler);
 		EventBus.instance.addEventListener(GlobalEvent.RELOAD_MESSAGES, this.reloadListHandler);
+		EventBus.instance.addEventListener(GlobalEvent.SHARED_MODERATION_UPDATE, this.reloadListHandler);
 
 		PublicAPI.instance.addEventListener(TwitchatEvent.CHAT_FEED_SELECT, this.publicApiEventHandler);
 		PublicAPI.instance.addEventListener(TwitchatEvent.CHAT_FEED_READ, this.publicApiEventHandler);
@@ -301,6 +302,7 @@ class MessageList extends Vue {
 		EventBus.instance.removeEventListener(GlobalEvent.TRACK_USER, this.reloadListHandler);
 		EventBus.instance.removeEventListener(GlobalEvent.UNTRACK_USER, this.reloadListHandler);
 		EventBus.instance.removeEventListener(GlobalEvent.RELOAD_MESSAGES, this.reloadListHandler);
+		EventBus.instance.removeEventListener(GlobalEvent.SHARED_MODERATION_UPDATE, this.reloadListHandler);
 
 		PublicAPI.instance.removeEventListener(TwitchatEvent.CHAT_FEED_SELECT, this.publicApiEventHandler);
 		PublicAPI.instance.removeEventListener(TwitchatEvent.CHAT_FEED_READ, this.publicApiEventHandler);
@@ -470,6 +472,13 @@ class MessageList extends Vue {
 	 * @param m
 	 */
 	private async shouldShowMessage(m: TwitchatDataTypes.ChatMessageTypes): Promise<boolean> {
+		//Hidden by the shared moderation (visual only).
+		//"hide" mode: not shown at all. Other modes: shown masked by MessageItem.
+		if(m.sharedModHidden === true
+		&& (this.lightMode || this.$store.sharedModeration.mode == "hide")) {
+			return false;
+		}
+
 		//Hide shared chat messages if requested
 		if(m.twitchSharedChat === true && m.channelSource && this.$store.params.appearance.sharedChatHide.value === true) {
 			return false;
@@ -1816,6 +1825,8 @@ class MessageList extends Vue {
 		if(!isMergeable) return false;
 
 		const newCast = newMessage as TwitchatDataTypes.MergeableMessage;
+		//Never merge a message hidden by the shared moderation, it's displayed masked on its own
+		if(newMessage.sharedModHidden === true) return false;
 		//If merge option is disable, stop there and clean potential children
 		if(StoreProxy.params.features.mergeConsecutive.value == false) {
 			if(isMergeable) delete this.messageIdToChildren[newMessage.id];
@@ -1855,6 +1866,8 @@ class MessageList extends Vue {
 
 			//Prev displayable message isnt the same type, don't merge
 			if(prevMessage.type != newMessage.type) return false;
+			//Never merge with a message hidden by the shared moderation
+			if(prevMessage.sharedModHidden === true) return false;
 
 			const prevCast = prevMessage as TwitchatDataTypes.MergeableMessage;
 			//Not the same user don't merge

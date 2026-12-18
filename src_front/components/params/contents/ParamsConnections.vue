@@ -72,6 +72,16 @@
 			</button>
 
 			<button class="card-item"
+			:class="{connected:$store.sharedModeration.connected}"
+			@click="subContent='sharedmoderation'">
+				<Icon name="shield" />
+				<p>
+					<span>{{ $t("shared_moderation.title") }}</span>
+					<small>{{ $t("shared_moderation.subtitle") }}</small>
+				</p>
+			</button>
+
+			<button class="card-item"
 			:class="{connected:$store.tiltify.connected}"
 			@click="subContent='tiltify'" v-newflag="{date:$config.NEW_FLAGS_DATE_V13_7, id:'params_connect.tiltify'}">
 				<Icon name="tiltify" />
@@ -203,6 +213,7 @@
 	<ConnectTipeee v-else-if="subContent == 'tipeee'" />
 	<ConnectPatreon v-else-if="subContent == 'patreon'" />
 	<ConnectTiktok v-else-if="subContent == 'tiktok'" />
+	<ConnectSharedModeration v-else-if="subContent == 'sharedmoderation'" />
 	<ConnectStreamerBot v-else-if="subContent == 'streamerbot'" />
 	<ConnectSammi v-else-if="subContent == 'sammi'" />
 	<ConnectMixitup v-else-if="subContent == 'mixitup'" />
@@ -242,6 +253,7 @@ import ConnectStreamelements from './connexions/ConnectStreamelements.vue';
 import ConnectStreamerBot from './connexions/ConnectStreamerBot.vue';
 import ConnectStreamlabs from './connexions/ConnectStreamlabs.vue';
 import ConnectTiktok from './connexions/ConnectTiktok.vue';
+import ConnectSharedModeration from './connexions/ConnectSharedModeration.vue';
 import ConnectTiltify from './connexions/ConnectTiltify.vue';
 import ConnectTipeee from './connexions/ConnectTipeee.vue';
 import ConnectVoicemod from './connexions/ConnectVoicemod.vue';
@@ -278,6 +290,7 @@ import ConnectStreamSocket from './connexions/ConnectStreamSocket.vue';
 		ConnectStreamerBot,
 		ConnectStreamSocket,
 		ConnectStreamelements,
+		ConnectSharedModeration,
 	},
 	emits:[],
 })

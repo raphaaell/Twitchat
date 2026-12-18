@@ -40,6 +40,7 @@
 		"fastify": "^5.8.5",
 		"fastify-raw-body": "^5.0.0",
 		"fastify-sse-v2": "^4.2.2",
+		"firebase": "^13.5.1",
 		"googleapis": "^128.0.0",
 		"jsonwebtoken": "^9.0.3",
 		"mime-types": "^3.0.2",

@@ -1,0 +1,38 @@
+{
+	"shared_moderation": {
+		"title":"Shared moderation",
+		"subtitle":"visual hiding",
+		"header":"Your moderation team can hide messages and people of your Twitch and TikTok chat for you.",
+		"visual_only":"It's visual only: nothing is deleted on Twitch or TikTok, viewers still see these messages. Only your Twitchat stops showing them.",
+		"code":"Connection code",
+		"code_help":"Paste the code your moderation team gave you (it starts with rmod1.).",
+		"connected":"Connected",
+		"connected_to":"Connected to \"{LABEL}\"",
+		"reconnecting":"Connection lost, retrying soon. Messages already hidden stay hidden.",
+		"hidden_users":"Hidden people: {COUNT}",
+		"deleted_messages":"Deleted messages (last 48 hours): {COUNT}",
+		"settings":"Settings",
+		"param_mode":"How hidden messages are displayed",
+		"mode_hide":"Show nothing",
+		"mode_placeholder":"A \"Message hidden by moderation\" line",
+		"mode_blur":"Blurred message, shown on click",
+		"param_apply_twitch":"Apply to Twitch chat",
+		"param_apply_tiktok":"Apply to TikTok chat",
+		"param_apply_alerts":"Also hide alerts of hidden people (follows, gifts, likes, shares, subs...)",
+		"tts_note":"Text to speech never reads a hidden message, and triggers don't react to these messages.",
+		"placeholder":"Message hidden by moderation",
+		"blur_reveal":"Hidden by moderation, click to show",
+		"errors":{
+			"empty":"Paste the connection code first.",
+			"prefix":"This isn't a shared moderation code (it must start with rmod1.).",
+			"encoding":"This code is damaged. Copy it again entirely.",
+			"json":"This code is damaged. Copy it again entirely.",
+			"fields":"This code is incomplete or damaged. Copy it again entirely.",
+			"not_found":"No moderation space matches this code. It may have been deleted: ask for a new code.",
+			"permission":"Reading the moderation lists was refused. Ask your team to check their space and access rules.",
+			"network":"Unable to reach the moderation service: internet connection down, or a code that matches no project. It will try again; if it lasts, ask for a new code.",
+			"config":"The configuration in this code is refused by the service. Ask for a new code.",
+			"unknown":"Connecting to the shared moderation failed."
+		}
+	}
+}

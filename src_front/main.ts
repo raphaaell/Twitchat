@@ -71,6 +71,7 @@ import { storePlayability } from './store/playability/storePlayability';
 import { storeSammi } from './store/sammi/storeSammi';
 import { storeStreamerbot } from './store/streamerbot/storeStreamerbot';
 import { storeTiktok } from './store/tiktok/storeTiktok';
+import { storeSharedModeration } from './store/shared_moderation/storeSharedModeration';
 import { storeTiltify } from './store/tiltify/storeTiltify';
 import { storeTwitchCharity } from './store/twitch_charity/storeTwitchCharity';
 import { storeTwitchBot } from './store/twitchbot/storeTwitchBot';
@@ -305,6 +306,7 @@ function buildApp() {
 	StoreProxy.default.exporter = storeExporter();
 	StoreProxy.default.groq = storeGroq();
 	StoreProxy.default.endingCredits = storeEndingCredits();
+	StoreProxy.default.sharedModeration = storeSharedModeration();
 
 	const keys = Object.keys(StoreProxy.default);
 	keys.forEach(k => {

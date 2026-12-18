@@ -124,6 +124,8 @@ export default class DataStoreCommon {
 	public static CUSTOM_TRAIN_CONFIGS:string = "customTrainConfigs";
 	public static CENSOR_VIEWER_COUNT:string = "censorViewerCount";
 	public static STREAM_SOCKET_SECRET:string = "streamSocketSecret";
+	public static SHARED_MODERATION:string = "sharedModeration";
+	public static SHARED_MODERATION_CACHE:string = "sharedModerationCache";
 
 	protected static store:Storage;
 	protected static dataPrefix:string = "twitchat_";
@@ -166,6 +168,7 @@ export default class DataStoreCommon {
 		this.TWITCH_BOT,
 		this.EMERGENCY_FOLLOWERS,
 		this.STREAM_SOCKET_SECRET,
+		this.SHARED_MODERATION_CACHE,
 	];
 
 

@@ -921,6 +921,9 @@ export const storeChat = defineStore('chat', {
 					messageList.unshift(reactive(m));
 				}
 
+				//Shared moderation: apply current lists to the history
+				StoreProxy.sharedModeration?.reflagMessages();
+
 				EventBus.instance.dispatchEvent(new GlobalEvent(GlobalEvent.RELOAD_MESSAGES));
 			}).catch(error=>{
 				console.log("DATABASE ERROR");
@@ -1042,6 +1045,11 @@ export const storeChat = defineStore('chat', {
 			try {
 
 				message = reactive(message);
+
+				//Shared moderation: flag messages of hidden people / deleted messages.
+				//Visual only, nothing is deleted on the platform.
+				//Must be done before anything else uses the message (TTS, triggers, display)
+				StoreProxy.sharedModeration?.flagMessage(message);
 
 				if(!message.channelSource
 				&& message.channel_id != sAuth.twitch.user.id
@@ -2294,6 +2302,10 @@ export const storeChat = defineStore('chat', {
 				PublicAPI.instance.broadcast(TwitchatEvent.BITS, wsMessage);
 			}
 
+			//Shared moderation: a hidden message must never be read aloud
+			//nor start triggers (alerts, TTS actions, overlays...)
+			if(message.sharedModHidden === true) return;
+
 			TriggerActionHandler.instance.execute(message);
 			if(!isFromRemoteChan || StoreProxy.tts.params.allRemoteChans != false) {
 				TTSUtils.instance.addMessageToQueue(message);
@@ -2550,7 +2562,7 @@ export const storeChat = defineStore('chat', {
 					message.twitch_isSuspicious = true;
 					EventBus.instance.dispatchEvent(new GlobalEvent(GlobalEvent.DELETE_MESSAGE, {message:message, force:false}));
 					EventBus.instance.dispatchEvent(new GlobalEvent(GlobalEvent.ADD_MESSAGE, message));
-					TTSUtils.instance.addMessageToQueue(message);
+					if(message.sharedModHidden !== true) TTSUtils.instance.addMessageToQueue(message);
 					return;
 				}
 			}

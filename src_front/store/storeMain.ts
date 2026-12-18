@@ -736,6 +736,7 @@ export const storeMain = defineStore("main", {
 			StoreProxy.params.populateData();
 			StoreProxy.values.populateData();
 			StoreProxy.tiktok.populateData();
+			StoreProxy.sharedModeration.populateData();
 			StoreProxy.tipeee.populateData();
 			StoreProxy.patreon.populateData();
 			StoreProxy.tiltify.populateData();

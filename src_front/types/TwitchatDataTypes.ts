@@ -48,6 +48,7 @@ export namespace TwitchatDataTypes {
 		STREAMERBOT: "streamerbot",
 		STREAMSOCKET: "streamsocket",
 		STREAMELEMENTS: "streamelements",
+		SHARED_MODERATION: "sharedmoderation",
 	} as const;
 	export type ParamDeepSectionsStringType = typeof ParamDeepSections[keyof typeof ParamDeepSections] | OverlayTypes;
 
@@ -3334,6 +3335,16 @@ export namespace TwitchatDataTypes {
 		 * Can be an array of column indices
 		 */
 		col?:number|number[];
+		/**
+		 * true if hidden by the shared moderation (visual only, nothing
+		 * is deleted on the platform). Hidden messages are never read by TTS.
+		 */
+		sharedModHidden?:boolean;
+		/**
+		 * Why the message is hidden by the shared moderation:
+		 * "user" its author is hidden, "message" this message was deleted
+		 */
+		sharedModReason?:"user" | "message";
 	}
 
 	export type MergeableMessageTypes = Extract<ChatMessageTypes, {message_size?:number}>["type"];

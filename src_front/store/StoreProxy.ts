@@ -85,6 +85,7 @@ export default class StoreProxy {
 	public static streamSocket: IStreamSocketState & IStreamSocketGetters & IStreamSocketActions & { $state: IStreamSocketState, $reset: () => void };
 	public static exporter: IExporterState & IExporterGetters & IExporterActions & { $state: IExporterState, $reset: () => void };
 	public static endingCredits: IEndingCreditsState & IEndingCreditsGetters & IEndingCreditsActions & { $state: IEndingCreditsState, $reset: () => void };
+	public static sharedModeration: ISharedModerationState & ISharedModerationGetters & ISharedModerationActions & { $state: ISharedModerationState, $reset: () => void };
 	public static i18n:VueI18n<{}, {}, {}, string, never, string, Composer<{}, {}, {}, string, never, string>> & {
 		// Dirty typing override.
 		// For some reason (may the "legacy" flag on main.ts ?) the VueI18n interface
@@ -3288,6 +3289,129 @@ export interface ITiltifyActions {
 	 * Loads info about the user and their campaigns
 	 */
 	loadInfos():Promise<{user:TiltifyUser, campaigns:TiltifyCampaign[]}>
+}
+
+
+
+
+
+export type SharedModerationMode = "hide" | "placeholder" | "blur";
+
+export interface ISharedModerationState {
+	/**
+	 * true when listening to the moderation lists
+	 */
+	connected:boolean;
+	/**
+	 * true while connecting
+	 */
+	connecting:boolean;
+	/**
+	 * i18n key of the last error, empty if none
+	 */
+	error:string;
+	/**
+	 * Raw details of the last error (Firestore code and message)
+	 */
+	errorDetail:string;
+	/**
+	 * Saved connection code. Empty when the feature is off
+	 */
+	code:string;
+	/**
+	 * Label of the connected space
+	 */
+	spaceLabel:string;
+	/**
+	 * How hidden messages are displayed
+	 */
+	mode:SharedModerationMode;
+	/**
+	 * Apply to Twitch messages
+	 */
+	applyTwitch:boolean;
+	/**
+	 * Apply to TikTok messages
+	 */
+	applyTiktok:boolean;
+	/**
+	 * Also hide alerts (follows, gifts, likes, shares, subs...) of hidden people
+	 */
+	applyAlerts:boolean;
+	/**
+	 * Number of hidden people
+	 */
+	hiddenUsersCount:number;
+	/**
+	 * Number of deleted messages (last 48 hours)
+	 */
+	deletedMessagesCount:number;
+}
+
+export interface ISharedModerationGetters {
+}
+
+export interface ISharedModerationActions {
+	/**
+	 * Populates the store and reconnects if a code is saved
+	 */
+	populateData():void;
+	/**
+	 * Connects to the moderation lists with the given code (or the saved one)
+	 */
+	connect(code?:string, isAuto?:boolean):Promise<boolean>;
+	/**
+	 * Starts listening to the lists
+	 */
+	subscribe(config:{projectId:string, apiKey:string, spaceId:string}, token:number):void;
+	/**
+	 * Stops listening, forgets the code and shows every message back
+	 */
+	disconnect():void;
+	/**
+	 * Saves the configs
+	 */
+	saveConfigs():void;
+	/**
+	 * Call after an option has been changed
+	 */
+	onOptionsChange():void;
+	/**
+	 * Tells if a message is hidden by the shared moderation
+	 */
+	isHidden(message:TwitchatDataTypes.ChatMessageTypes):boolean;
+	/**
+	 * Flags a message as hidden if it should be. Returns true if flagged
+	 */
+	flagMessage(message:TwitchatDataTypes.ChatMessageTypes):boolean;
+	/**
+	 * Schedules a flags update of all messages
+	 */
+	refreshMessages():void;
+	/**
+	 * Sets or clears the flag of all messages, then refreshes the lists
+	 */
+	reflagMessages():void;
+	/**
+	 * Called when a list changed on Firestore
+	 */
+	onListsChange():void;
+	/**
+	 * Updates the counters
+	 */
+	updateCounts():void;
+	/**
+	 * Gets matching options
+	 */
+	getOptions():{active:boolean, applyTwitch:boolean, applyTiktok:boolean, applyAlerts:boolean};
+	/**
+	 * Converts an error to a readable message
+	 */
+	setError(error:unknown):void;
+	/**
+	 * Schedules a new connection attempt
+	 */
+	scheduleRetry(code:string):void;
 }
 
 
