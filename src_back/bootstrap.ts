@@ -59,7 +59,9 @@ fs.mkdirSync(Config.BINGO_ROOT, { recursive: true });
 
 I18n.instance.initialize();
 
-const server:FastifyInstance = Fastify({logger: false, bodyLimit:20*1024*1024, keepAliveTimeout: 300000});
+// trustProxy: behind a local reverse proxy (nginx), read the visitor's IP from X-Forwarded-For so the rate limiter
+// does not count every visitor as 127.0.0.1. Only the loopback proxy is trusted.
+const server:FastifyInstance = Fastify({logger: false, bodyLimit:20*1024*1024, keepAliveTimeout: 300000, trustProxy: "127.0.0.1"});
 server.register(fastifyFormbody)
 .register(FastifySSEPlugin)
 
